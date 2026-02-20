@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>ComLibrary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .nav {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .nav a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #0066cc;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .status {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 ComLibrary</h1>
+
+  {% if user %}
+    <div class="status">
+      Ты вошёл как: <b>{{ user.user_name }}</b>
+    </div>
+  {% else %}
+    <div class="status">
+      Ты не вошёл
+    </div>
+  {% endif %}
+
+  {% set menu = [
+    ("books", "Книги"),
+    ("about", "О проекте")
+  ] %}
+
+  <div class="nav">
+    {% for endpoint, title in menu %}
+      <a href="{{ url_for(endpoint) }}">{{ title }}</a>
+    {% endfor %}
+
+    {% if user %}
+      <a href="{{ url_for('logout') }}">Выйти</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Вход</a>
+      <a href="{{ url_for('register') }}">Регистрация</a>
+    {% endif %}
+  </div>
+
+</body>
+</html>
+

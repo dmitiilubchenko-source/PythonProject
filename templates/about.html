@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>О проекте</title>
+</head>
+<body>
+  <h1>{{ about.project }}</h1>
+
+  <p>{{ about.description }}</p>
+
+  <p><b>Автор:</b> {{ about.author }}</p>
+  <p><b>Год:</b> {{ about.year }}</p>
+
+  <p><b>Стек:</b></p>
+  <ul>
+    {% for tech in about.stack %}
+      <li>{{ tech }}</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{{ url_for('index') }}">На главную</a></p>
+</body>
+</html>

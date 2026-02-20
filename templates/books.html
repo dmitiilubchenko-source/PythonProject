@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Книги</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .nav {
+      margin-bottom: 20px;
+    }
+
+    .nav a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #0066cc;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      margin: 15px 0;
+      padding: 10px;
+      background-color: #fafafa;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .book-title {
+      font-weight: bold;
+    }
+
+    .hint {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Список книг</h1>
+
+  <div class="nav">
+    <a href="{{ url_for('index') }}">Главная</a>
+    <a href="{{ url_for('about') }}">О проекте</a>
+  </div>
+
+  {% if user %}
+    <div class="actions">
+      <a href="{{ url_for('add_book') }}">➕ Добавить книгу</a>
+    </div>
+  {% else %}
+    <div class="actions hint">
+      Чтобы добавлять книги, нужно войти
+    </div>
+  {% endif %}
+
+  {% if books %}
+    <ul>
+      {% for book in books %}
+        <li>
+          <span class="book-title">{{ book.title }}</span>
+          — {{ book.author }}
+          |
+          <a href="{{ url_for('book_page', book_id=book.id) }}">Открыть</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="hint">Книг пока нет</p>
+  {% endif %}
+
+</body>
+</html>

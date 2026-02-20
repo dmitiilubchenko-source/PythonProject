@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Книга</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    a {
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .top-nav {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    .meta {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background-color: #fafafa;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .review-head {
+      margin-bottom: 6px;
+    }
+
+    .rating {
+      color: #333;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 8px 16px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .hint {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <a href="{{ url_for('books') }}">← Назад к списку книг</a>
+  </div>
+
+  <h1>{{ book.title }}</h1>
+  <div class="meta"><b>Автор книги:</b> {{ book.author }}</div>
+
+  <div class="card">
+    <h2>Отзывы</h2>
+
+    {% if reviews %}
+      <ul>
+        {% for r in reviews %}
+          <li>
+            <div class="review-head">
+              <b>Автор:</b> {{ r.user.user_name }} |
+              <span class="rating"><b>Оценка:</b> {{ r.rating }}</span>
+            </div>
+            <div>{{ r.text }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="hint">Отзывов пока нет</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Добавить отзыв</h2>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if user %}
+      <form method="post">
+        <p>
+          <label>Оценка (1-5):</label><br>
+          <input name="rating" type="number" min="1" max="5">
+        </p>
+        <p>
+          <label>Отзыв:</label><br>
+          <textarea name="text"></textarea>
+        </p>
+        <button type="submit">Отправить</button>
+      </form>
+    {% else %}
+      <p class="hint">
+        Чтобы оставить отзыв, нужно <a href="{{ url_for('login') }}">войти</a>
+      </p>
+    {% endif %}
+  </div>
+
+</body>
+</html>

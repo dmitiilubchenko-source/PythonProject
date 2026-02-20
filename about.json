@@ -1,0 +1,7 @@
+{
+  "project": "ComLibrary",
+  "description": "Сайт для ведения списка прочитанных книг в котором можно оставлять отзывы и оценки.",
+  "author": "Dimakar",
+  "stack": ["Python", "Flask", "SQLAlchemy", "Flask-Login"],
+  "year": 2026
+}
